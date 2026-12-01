@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
 
-       - name: Restore seen posts
+      - name: Restore seen posts
         uses: actions/cache@v4
         with:
           path: seen_ids.txt
