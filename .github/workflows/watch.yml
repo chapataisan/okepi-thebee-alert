@@ -17,3 +17,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore seen posts
+        uses: actions/cache@v4
+        with:
+          path: seen_ids.txt
+          key: seen-posts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            seen-posts-
+
+      - name: Run monitor
+        run: python monitor.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
